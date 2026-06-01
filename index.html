@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>En iyi abla</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+  color: white;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #4cafef;
+  color: white;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #4cafef;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #2196f3;
+}
+
+pre {
+  margin-top: 20px;
+  font-size: 15px;
+  white-space: pre-wrap;
+  max-width: 90vw;
+  min-height: 200px;
+  color: #00ffcc;
+  text-shadow: 0 0 10px #00ffcc;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <button onclick="yaz()">Bas 💙</button>
+  <pre id="sonuc"></pre>
+</div>
+
+<script>
+function beep() {
+  try {
+    let ctx = new (window.AudioContext || window.webkitAudioContext)();
+    let osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = 600;
+    osc.connect(ctx.destination);
+    osc.start();
+    setTimeout(() => osc.stop(), 100);
+  } catch (e) {}
+}
+
+function yaz() {
+  beep();
+
+  const text = `Dünyanın en iyi ablası
+The best sister in the world
+La meilleure sœur du monde
+Die beste Schwester der Welt
+La migliore sorella del mondo
+La mejor hermana del mundo
+A melhor irmã do mundo
+De beste zus ter wereld
+Världens bästa syster
+Verdens beste søster
+Verdens bedste søster
+Maailman paras sisko
+Maailma parim õde
+Pasaules labākā māsa
+Geriausia sesuo pasaulyje
+Najlepsza siostra na świecie
+Nejlepší sestra na světě
+Najlepšia sestra na svete
+Najbolja sestra na svijetu
+Najbolja sestra na svetu
+Лучшая сестра в мире
+Найкраща сестра у світі
+Най-добрата сестра на света
+Cea mai bună soră din lume
+A világ legjobb nővére
+Motra më e mirë në botë
+Η καλύτερη αδελφή στον κόσμο
+أفضل أخت في العالم
+بهترین خواهر دنیا
+دنیا کی بہترین بہن
+दुनिया की सबसे अच्छी बहन
+संसारकी सबैभन्दा राम्रो दिदी
+বিশ্বের সেরা বোন
+ਸਭ ਤੋਂ ਵਧੀਆ ਭੈਣ ਦੁਨੀਆ ਵਿੱਚ
+વિશ્વની શ્રેષ્ઠ બહેન
+जगातील सर्वोत्तम बहीण
+உலகின் சிறந்த சகோதரி
+ప్రపంచంలో ఉత్తమ అక్క
+ലോകത്തിലെ ഏറ്റവും മികച്ച സഹോദരി
+ලෝකයේ හොඳම අක්කා
+世界で一番いいお姉さん
+세상에서 가장 좋은 누나
+世界上最好的姐姐
+Người chị tốt nhất thế giới
+Pinakamahusay na ate sa mundo
+Dada bora duniani
+Udade ongcono kakhulu emhlabeni
+Mafi kyawun 'yar uwa a duniya
+La mejor hermana del mundo
+La melhor irmã do mundo
+De bästa syster i världen
+Beste søster i verden
+Beste Schwester der Welt`;
+
+  const el = document.getElementById("sonuc");
+  el.innerText = "";
+
+  let i = 0;
+
+  function yazdir() {
+    if (i < text.length) {
+      el.innerText += text[i];
+      i++;
+      setTimeout(yazdir, 4);
+    }
+  }
+
+  yazdir();
+}
+</script>
+
+</body>
+</html>
